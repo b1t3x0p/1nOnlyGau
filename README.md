@@ -1,45 +1,57 @@
-# 1NOnlygau 🔥  
+# 1NOnlyGau 🔥  
 **Advanced Parameter Recon & Crawling Engine**  
-_By [Karan Vaniya (Bittu)](https://github.com/b1t3x0p
+*Author: Karan Vaniya (Bitex)*
 
 ---
 
-## 🚀 Overview
-`1NOnlygau` is a powerful **parameter-focused recon framework** built for bug hunters and web security researchers.  
-It discovers URLs and parameters from any target (single domain, wildcard, or domain list) using a combination of high-signal tools like:
-
-- **ParamSpider**
-- **GAU (GetAllUrls)**
-- **WaybackURLs**
-- **Hakrawler**
-- **GoSpider**
-- **Waymore**
-- **Subfinder / Amass (for wildcard enumeration)**
-- **HTTPX** *(optional, for alive checking)*
-
-The script merges all sources, extracts hidden parameters, builds `FUZZ`-ready payload lists, and outputs clean deduplicated results — ideal for `dalfox`, `sqlmap`, `ffuf`, and `nuclei` automation.
+> Single-file install & usage guide — everything you need to run, extend, and integrate **1NOnlyGau**.  
+> Copy this file as `README.md` (or `TOOLS_INSTALL.md`) into your repo.
 
 ---
 
-## ⚙️ Features
-✅ Accepts **single domain**, **wildcard** (`*.target.com`), or **target list** (`targets.txt`)  
-✅ Performs **subdomain enumeration** automatically (if wildcard used)  
-✅ Collects URLs from **archives, crawlers, and param tools**  
-✅ Extracts **parameters** and produces:
-- `*_params_raw.txt` → all param URLs  
-- `*_params_play.txt` → FUZZ-ready  
-- `*_params_alive.txt` → alive endpoints (if `--alive` used)
-✅ Creates one **combined list**: `all_params_combined.txt`  
-✅ **Fast & safe** (parallel jobs, no root writes)  
-✅ Runs on any **Linux / Kali / Termux / VPS**  
-✅ Fully **open-source & scriptable**
+## What is 1NOnlyGau?
+`1NOnlyGau` is a recon-first, **parameter-focused** automation toolkit built for bug hunters.  
+It collects URLs from archives and crawlers, discovers parameters (including hidden/JS-driven ones), produces FUZZ-ready lists, and optionally checks liveness so you can feed results into `dalfox`, `sqlmap`, `ffuf`, `nuclei`, etc.
+
+Main goals:
+- Maximum parameter coverage (archives + passive + active + JS)
+- Clean, deduped outputs ready for scanners
+- Wildcard support (`*.target.com`) with automatic subdomain resolution
+- Safe, throttled, resumable runs
 
 ---
 
-## 🧠 Installation
+## Quick facts / meta
+- Repo name: **1NOnlyGau**
+- Primary script: `nextgengau.sh` (param discovery)
+- Output dir (example): `outputs_params/run_YYYY-MM-DD_HH-MM-SS/`
+- Author: **Karan Vaniya** (Bitex)
+- License: **MIT** (suggested)
 
-### 1️⃣ Clone the repo
+---
+
+## Features
+- Accepts single domain, wildcard (`*.example.com`) or list file (`targets.txt`)
+- Subdomain enumeration for wildcards (uses `subfinder` / `amass` / crt.sh fallback)
+- Collectors: `gau`, `waybackurls`, `waymore`, `ParamSpider`, `Arjun`, `hakrawler`, `gospider`
+- Extracts:
+  - `*_params_raw.txt` — all raw parameterized URLs found
+  - `*_params_play.txt` — FUZZ-ready (`=FUZZ`)
+  - `*_params_alive.txt` — alive endpoints (if `--alive`)
+  - `all_params_combined.txt` — deduped union across run
+- Safe outputs (no root writes), throttled concurrency, optional resume
+
+---
+
+## One-file quick usage
+Make script executable and run with options:
+
 ```bash
-git clone https://github.com/b1t3x0p/1NOnlygau.git
-cd 1nOnlyGau
-chmod +x nextgengau.sh
+# single domain
+bash nextgengau.sh example.com
+
+# wildcard subdomain discovery then param hunt
+bash nextgengau.sh '*.example.com'
+
+# list from file + deep collectors + alive check
+bash nextgengau.sh targets.txt --deep --alive
